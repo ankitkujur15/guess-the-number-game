@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess The Number — Retro Pixel Game</title>
+    <meta name="description" content="A retro pixel-art styled number guessing game. Can you guess the secret number between 1 and 100?">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Floating pixel stars background -->
+    <div class="stars-container" id="starsContainer"></div>
+
+    <!-- Scanline overlay for retro feel -->
+    <div class="scanlines"></div>
+
+    <!-- Main Game Wrapper -->
+    <div class="game-wrapper">
+
+        <!-- Top HUD Bar -->
+        <header class="hud-bar">
+            <div class="hud-left">
+                <span class="hud-label">XP:</span>
+                <div class="xp-bar">
+                    <div class="xp-fill" id="xpFill"></div>
+                </div>
+                <span class="hud-text" id="xpText">LEVEL 01</span>
+            </div>
+            <div class="hud-right">
+                <span class="hud-battery">🔋</span>
+                <span class="hud-text">PLAYER 01</span>
+            </div>
+        </header>
+
+        <!-- Title Screen -->
+        <section class="screen title-screen" id="titleScreen">
+            <div class="title-frame">
+                <div class="pixel-border">
+                    <p class="title-year">2026</p>
+                    <h1 class="title-main">GUESS THE<br>NUMBER</h1>
+                    <button class="btn-start" id="btnStart">
+                        <span>START</span>
+                    </button>
+                </div>
+            </div>
+            <div class="title-decoration">
+                <div class="pixel-cloud cloud-1">☁</div>
+                <div class="pixel-cloud cloud-2">☁</div>
+                <div class="pixel-star star-1">✦</div>
+                <div class="pixel-star star-2">★</div>
+                <div class="pixel-star star-3">✦</div>
+            </div>
+        </section>
+
+        <!-- Game Screen -->
+        <section class="screen game-screen hidden" id="gameScreen">
+            <!-- Marquee -->
+            <div class="marquee-strip">
+                <div class="marquee-content">
+                    <span>★ Guess The Number ★ Think Smart ★ Beat The Record ★ Guess The Number ★ Think Smart ★ Beat The Record ★ Guess The Number ★ Think Smart ★ Beat The Record ★</span>
+                </div>
+            </div>
+
+            <!-- Level Info -->
+            <div class="level-info">
+                <div class="level-badge">
+                    <span class="level-number" id="levelNumber">Level 01</span>
+                </div>
+                <p class="level-subtitle">Find the secret number</p>
+            </div>
+
+            <!-- Console Device Frame -->
+            <div class="console-frame">
+                <div class="console-screen">
+                    <!-- Range display -->
+                    <div class="range-display">
+                        <span class="range-min" id="rangeMin">1</span>
+                        <div class="range-bar">
+                            <div class="range-indicator" id="rangeIndicator"></div>
+                        </div>
+                        <span class="range-max" id="rangeMax">100</span>
+                    </div>
+
+                    <!-- Feedback Area -->
+                    <div class="feedback-area" id="feedbackArea">
+                        <div class="feedback-icon" id="feedbackIcon">🎮</div>
+                        <p class="feedback-text" id="feedbackText">I'm thinking of a number<br>between 1 and 100...</p>
+                    </div>
+
+                    <!-- Guess History (last 3) -->
+                    <div class="guess-history" id="guessHistory"></div>
+                </div>
+
+                <!-- Console Controls -->
+                <div class="console-controls">
+                    <div class="dpad">
+                        <div class="dpad-up" id="dpadUp">▲</div>
+                        <div class="dpad-horizontal">
+                            <div class="dpad-left" id="dpadLeft">◄</div>
+                            <div class="dpad-center"></div>
+                            <div class="dpad-right" id="dpadRight">►</div>
+                        </div>
+                        <div class="dpad-down" id="dpadDown">▼</div>
+                    </div>
+                    <div class="input-section">
+                        <input 
+                            type="number" 
+                            id="guessInput" 
+                            class="guess-input" 
+                            min="1" 
+                            max="100" 
+                            placeholder="??" 
+                            autocomplete="off"
+                        >
+                        <button class="btn-guess" id="btnGuess">GO!</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Panel -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-card-inner">
+                        <span class="stat-label">Tries</span>
+                        <span class="stat-value" id="triesCount">0</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-inner">
+                        <span class="stat-label">Best</span>
+                        <span class="stat-value" id="bestScore">—</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-inner">
+                        <span class="stat-label">Wins</span>
+                        <span class="stat-value" id="winsCount">0</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-inner">
+                        <span class="stat-label">Streak</span>
+                        <span class="stat-value" id="streakCount">0</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Victory Screen (overlay) -->
+        <section class="screen victory-screen hidden" id="victoryScreen">
+            <div class="victory-content">
+                <div class="victory-stars">✦ ★ ✦</div>
+                <h2 class="victory-title">🎉 YOU WIN! 🎉</h2>
+                <p class="victory-number">The number was <span id="victoryNumber">??</span></p>
+                <p class="victory-tries">Guessed in <span id="victoryTries">0</span> tries!</p>
+                <div class="victory-rating" id="victoryRating"></div>
+                <button class="btn-play-again" id="btnPlayAgain">PLAY AGAIN</button>
+                <button class="btn-home" id="btnHome">HOME</button>
+            </div>
+            <div class="confetti-container" id="confettiContainer"></div>
+        </section>
+
+        <!-- Bottom Marquee -->
+        <footer class="bottom-strip">
+            <div class="marquee-content reverse">
+                <span>★ Missions ★ Missions ★ Missions ★ Missions ★ Missions ★ Missions ★ Missions ★ Missions ★</span>
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
